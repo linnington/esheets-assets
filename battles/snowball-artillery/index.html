@@ -1,0 +1,155 @@
+<!doctype html>
+<!-- Copyright © 2026 esheets.io. All rights reserved. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102d46">
+  <title>Snowball Artillery | esheets.io</title>
+  <link rel="stylesheet" href="styles.css?v=20261212.3">
+</head>
+<body>
+  <main id="game" aria-label="Snowball Artillery game">
+    <canvas id="battlefield" tabindex="-1" aria-label="Snowy artillery battlefield"></canvas>
+
+    <header class="topbar">
+      <section class="player-card player-one" id="team-ember-card" aria-label="Team Avalanche status">
+        <div class="team-heading"><strong>TEAM AVALANCHE</strong><span id="team-ember-health" aria-label="Team Avalanche total health">❤️ 100</span></div>
+        <div class="team-roster" id="team-ember-roster"></div>
+      </section>
+
+      <section class="turn-card" aria-live="polite">
+        <strong id="turn-label">AVALANCHE'S TURN</strong>
+        <span id="wind-label">CALM</span>
+      </section>
+
+      <section class="player-card player-two" id="team-frost-card" aria-label="Team Blizzard status">
+        <div class="team-heading"><strong>TEAM BLIZZARD</strong><span id="team-frost-health" aria-label="Team Blizzard total health">❤️ 100</span></div>
+        <div class="team-roster" id="team-frost-roster"></div>
+      </section>
+    </header>
+
+    <aside class="utility-bar" aria-label="Game options">
+      <button id="center-button" type="button" title="Recentre camera on the active snowman" aria-label="Recentre camera on active snowman">◎ <span>Recentre</span></button>
+      <button id="last-impact-button" type="button" title="View the active snowman's previous impact" aria-label="View last impact" disabled>✦ <span>Last Impact</span></button>
+      <button id="sound-button" type="button" aria-pressed="true" title="Toggle sound">♪ <span>Sound</span></button>
+      <button id="fullscreen-button" type="button" title="Toggle fullscreen">⛶ <span>Full</span></button>
+      <button id="new-match-button" type="button" title="Start a new match">↻ <span>New</span></button>
+    </aside>
+
+    <section class="minimap-shell" aria-label="Battlefield minimap">
+      <canvas id="minimap" width="320" height="120" aria-label="Click or tap to move camera"></canvas>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <div class="control-stack" id="control-stack">
+      <span id="blocked-warning" class="blocked-warning" hidden>⚠ CLOSE SNOW</span>
+
+      <section class="weapon-panel" id="weapon-panel" aria-label="Choose a tactical weapon" hidden>
+        <button type="button" data-weapon="standard" aria-pressed="true" title="Reliable all-round shot">
+          <span class="weapon-icon" aria-hidden="true">●</span><strong><span class="weapon-name-long">Standard Snowball</span><span class="weapon-name-short">Snowball</span></strong><span class="weapon-ammo">∞</span>
+        </button>
+        <button type="button" data-weapon="ice" aria-pressed="false" title="Precision direct-hit damage">
+          <span class="weapon-icon ice" aria-hidden="true">◆</span><strong><span class="weapon-name-long">Ice Ball</span><span class="weapon-name-short">Ice</span></strong><span class="weapon-ammo">0</span>
+        </button>
+        <button type="button" data-weapon="mega" aria-pressed="false" title="Wide blast and deep crater">
+          <span class="weapon-icon mega" aria-hidden="true">◉</span><strong><span class="weapon-name-long">Mega Snowball</span><span class="weapon-name-short">Mega</span></strong><span class="weapon-ammo">0</span>
+        </button>
+        <button type="button" data-weapon="drift" aria-pressed="false" title="Build a snow barrier">
+          <span class="weapon-icon drift" aria-hidden="true">▲</span><strong><span class="weapon-name-long">Snow Drift</span><span class="weapon-name-short">Drift</span></strong><span class="weapon-ammo">0</span>
+        </button>
+      </section>
+
+      <section class="controls" id="controls" aria-label="Aiming controls">
+        <div class="direction-control" role="group" aria-label="Firing direction">
+          <button id="direction-left" type="button" aria-label="Aim left">◀</button>
+          <button id="direction-right" type="button" aria-label="Aim right">▶</button>
+        </div>
+
+        <div class="number-control">
+          <label for="angle-input">ANGLE</label>
+          <button data-adjust="angle" data-step="-1" type="button" aria-label="Decrease angle">−</button>
+          <input id="angle-input" type="number" min="5" max="85" step="1" inputmode="numeric" value="45">
+          <span>°</span>
+          <button data-adjust="angle" data-step="1" type="button" aria-label="Increase angle">+</button>
+        </div>
+
+        <div class="number-control">
+          <label for="power-input">POWER</label>
+          <button data-adjust="power" data-step="-1" type="button" aria-label="Decrease power">−</button>
+          <input id="power-input" type="number" min="20" max="100" step="1" inputmode="numeric" value="70">
+          <span>%</span>
+          <button data-adjust="power" data-step="1" type="button" aria-label="Increase power">+</button>
+        </div>
+
+        <button id="fire-button" class="fire-button" type="button">FIRE</button>
+      </section>
+    </div>
+
+    <section class="match-overlay" id="match-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="result-title">
+      <div class="result-card">
+        <span class="eyebrow">MATCH COMPLETE</span>
+        <h1 id="result-title">Team Avalanche wins!</h1>
+        <p id="result-detail">A well-judged barrage.</p>
+        <div class="result-actions">
+          <button id="play-again-button" type="button">PLAY AGAIN</button>
+          <button id="main-menu-button" class="secondary-button" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="match-overlay mode-overlay" id="mode-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="mode-title">
+      <div class="result-card mode-card">
+        <span class="eyebrow">WINTER WARFARE</span>
+        <h1 id="mode-title">Snowball Artillery</h1>
+        <p class="mode-intro">Choose your skirmish, then take aim across the winter battlefield.</p>
+
+        <fieldset class="choice-group" id="player-mode-group">
+          <legend>PLAYERS</legend>
+          <label><input type="radio" name="player-mode" value="single" checked><span><strong>Single Player</strong><small>vs Team Blizzard</small></span></label>
+          <label><input type="radio" name="player-mode" value="two"><span><strong>Two Players</strong><small>Share this device</small></span></label>
+        </fieldset>
+
+        <fieldset class="choice-group" id="rules-group">
+          <legend>BATTLE RULES</legend>
+          <label><input type="radio" name="rules" value="classic" checked><span><strong>Classic Rules</strong><small>Standard snowballs only</small></span></label>
+          <label><input type="radio" name="rules" value="tactical"><span><strong>Tactical Battle</strong><small>Limited special weapons</small></span></label>
+        </fieldset>
+
+        <fieldset class="choice-group three-choice" id="match-length-group">
+          <legend>MATCH LENGTH</legend>
+          <label><input type="radio" name="match-length" value="short"><span><strong>Short</strong><small>1 vs 1</small></span></label>
+          <label><input type="radio" name="match-length" value="medium" checked><span><strong>Medium</strong><small>2 vs 2</small></span></label>
+          <label><input type="radio" name="match-length" value="long"><span><strong>Long</strong><small>3 vs 3</small></span></label>
+        </fieldset>
+
+        <fieldset class="choice-group three-choice" id="difficulty-group">
+          <legend>COMPUTER DIFFICULTY</legend>
+          <label><input type="radio" name="difficulty" value="easy"><span><strong>Easy</strong></span></label>
+          <label><input type="radio" name="difficulty" value="medium" checked><span><strong>Medium</strong></span></label>
+          <label><input type="radio" name="difficulty" value="hard"><span><strong>Hard</strong></span></label>
+        </fieldset>
+
+        <button id="start-game-button" class="start-game-button" type="button">START GAME</button>
+        <p class="menu-copyright">© 2026 <a href="https://www.esheets.io/" target="_blank" rel="noopener noreferrer">esheets.io</a></p>
+      </div>
+    </section>
+
+    <p class="game-copyright">© 2026 <a href="https://www.esheets.io/" target="_blank" rel="noopener noreferrer">esheets.io</a></p>
+
+    <aside class="orientation-advisory" aria-label="Landscape orientation recommended">
+      <div>
+        <span aria-hidden="true">↻</span>
+        <strong>Landscape works best</strong>
+        <p>Rotate your device to continue this match comfortably.</p>
+      </div>
+    </aside>
+
+    <noscript>This game requires JavaScript.</noscript>
+  </main>
+
+  <script src="core.js?v=20261212.3"></script>
+  <script src="game.js?v=20261212.3"></script>
+</body>
+</html>
