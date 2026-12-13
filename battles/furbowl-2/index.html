@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b132c">
+  <title>Furbowl 2 · ESHEETS</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="lineup.css">
+  <link rel="stylesheet" href="guide.css">
+  <script>
+    (() => {
+      if (location.origin !== 'https://assets.esheets.io' || navigator.webdriver) return;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', 'G-LM261TLP6C');
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-LM261TLP6C';
+      document.head.appendChild(tag);
+    })();
+  </script>
+</head>
+<body>
+  <div class="stadium" aria-hidden="true"><canvas></canvas></div>
+  <div class="app">
+    <header>
+      <h1 aria-label="Furbowl 2">
+        <svg viewBox="-18 0 351 64" aria-hidden="true">
+          <g transform="translate(16 7) skewX(-12)" fill="white" fill-rule="evenodd">
+            <path fill="#ffcd31" d="M-9 9H1v6h-12zm-5 11H1v6h-17zm-6 11H1v6h-23z"/>
+            <path d="M4 1H35V12H17V19H31V30H17V47H4Z
+              M38 1H51V36H59V1H72V40L65 47H45L38 40Z
+              M76 1H103L110 8V23L104 29L112 47H98L92 31H89V47H76ZM89 12V21H97V12Z
+              M115 1H142L149 8V19L144 24L150 29V40L143 47H115ZM128 11V19H136V11ZM128 28V37H137V28Z
+              M160 1H181L188 8V40L181 47H160L153 40V8ZM166 12V36H175V12Z
+              M190 1H203L206 31L211 1H222L226 31L230 1H242L234 47H220L216 27L212 47H198Z
+              M245 1H258V36H274V47H245Z"/>
+            <path fill="#ffcd31" d="M278 12V5L285 -2H306L313 5V21L292 34V36H313V47H278V29L299 16V9H291V12Z"/>
+          </g>
+        </svg>
+      </h1>
+      <div class="scoreboard"><div id="turn"></div><div id="plays"></div></div>
+      <nav aria-label="Match options">
+        <button id="modes" hidden>Modes</button>
+        <button id="quick" hidden>Quick match <small>Original teams</small></button>
+        <button id="help" aria-label="How to play" title="How to play"></button>
+        <button id="history" aria-label="Match log" title="Match log"></button>
+        <button id="mute" aria-pressed="false"></button>
+        <button id="new-game" aria-label="New match" title="New match"></button>
+      </nav>
+    </header>
+    <section id="lineup" aria-label="Team selection"></section>
+    <main hidden>
+      <section class="arena" aria-label="Furbowl pitch">
+        <div class="rim">
+          <div id="field">
+            <div class="zone green"><b>«</b><span>Green</span><b>«</b></div>
+            <div class="zone purple"><b>»</b><span>Purple</span><b>»</b></div>
+            <svg class="lines" viewBox="0 0 1500 1000" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <pattern id="ticks" width="100" height="100" patternUnits="userSpaceOnUse">
+                  <path stroke="white" stroke-width="6" d="M50 0v19m0 62v19"/>
+                </pattern>
+              </defs>
+              <g stroke="white" fill="none">
+                <path d="M100 0v1000M1400 0v1000" stroke-width="8"/>
+                <path d="M400 0v1000M1100 0v1000" stroke-width="5" stroke-dasharray="21 17"/>
+                <path stroke-width="6" d="M750 0V1000"/>
+                <circle cx="750" cy="500" r="167" stroke-width="6"/>
+              </g>
+              <path d="M100 0h1300v21H100zm0 279h1300v42H100zm0 400h1300v42H100zm0 300h1300v21H100z" fill="url(#ticks)"/>
+            </svg>
+            <div id="board" aria-label="15 by 10 pitch"></div>
+            <svg id="route" viewBox="0 0 1500 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div id="banner" hidden></div>
+          </div>
+        </div>
+        <div class="broadcast">
+          <div id="booth"></div>
+          <div class="call" aria-live="polite" aria-atomic="true"><strong>Rocco <i id="stakes">on the mic</i></strong><div id="comment"></div></div>
+          <div id="ball-status"></div>
+        </div>
+      </section>
+      <aside>
+        <div id="playback" hidden role="group" aria-label="Hoot’s playback">
+          <button id="step" aria-pressed="true">Step by step</button>
+          <button id="auto" aria-pressed="false">Auto</button>
+        </div>
+        <div id="tray" aria-live="polite"></div>
+        <button id="end-turn">End turn</button>
+      </aside>
+    </main>
+    <footer class="credit">Furbowl 2 · © 2026 esheets.io</footer>
+  </div>
+  <dialog aria-labelledby="dialog-title">
+    <div class="row"><h2 id="dialog-title"></h2><span class="guide-credit">© 2026 esheets.io</span><button id="close" aria-label="Close"></button></div>
+    <div id="content"></div>
+  </dialog>
+  <script src="rules.js"></script><script src="sound.js?v=804e5ddfd771"></script><script src="art.js"></script>
+  <script src="stadium.js"></script><script src="booth.js"></script><script src="lineup.js"></script>
+  <script src="coach.js"></script><script src="dugout.js"></script><script src="rulebook.js"></script><script src="guide.js"></script><script src="app.js?v=609d1d680152"></script>
+</body>
+</html>

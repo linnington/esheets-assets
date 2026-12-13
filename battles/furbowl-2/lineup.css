@@ -1,0 +1,182 @@
+/* Matchday team sheets */
+.selecting .scoreboard,.selecting #history,.selecting #new-game{display:none}
+.selecting .app{
+  width:min(calc(100% - var(--pad) * 2),1320px,170dvh);
+  --sheet-gap:clamp(10px,1.8dvh,20px);
+  --card-pad:clamp(10px,1.3vw,20px);
+}
+#quick{width:auto;gap:.55em;padding:0 1em;font-weight:900}
+#quick small{color:var(--gold);letter-spacing:.035em}
+#lineup{
+  min-height:min(830px,calc(100dvh - var(--head) - var(--credit) - var(--insets)));
+  display:flex;flex-direction:column;gap:var(--sheet-gap);justify-content:center
+}
+.lineup-intro,.team-strip,.coach-name,#five,.card-main,.ratings,.pair{display:flex;align-items:center}
+.lineup-intro{justify-content:space-between;gap:1em;padding:.4em 0;text-shadow:0 2px 4px #070e27,0 0 12px #070e27}
+.lineup-intro div:nth-child(2){text-align:center;flex:1}
+.lineup-intro h2,.pass-over h2{font-size:clamp(2em,4.4dvh,3.3em);text-shadow:0 4px 0 #293e6a,0 5px 6px #0009}
+.lineup-intro p{color:#fff;margin-top:.35em}
+.selecting .stadium:after{background:linear-gradient(#090f24 0%,#0f1d3b55 10%,#090f2477 19%,transparent 33%,#080f22bb 100%)}
+.coach-name,.lineup-intro .kicker{width:21%}
+.coach-name{
+  justify-content:center;gap:.5em;text-transform:uppercase;font-style:italic;font-weight:950;
+  background:linear-gradient(120deg,var(--mid),var(--dark));color:white;
+  padding:.65em 0;transform:skew(-10deg);border:2px solid var(--team);
+  border-radius:9px;box-shadow:0 5px #080e24;font-size:1.1em
+}
+.coach-name .art{width:1.5em;height:1.5em;transform:skew(10deg) rotate(-12deg)}
+.lineup-intro .kicker{text-align:right;font-size:.9em;color:white}
+#squad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sheet-gap);flex:auto;grid-auto-rows:1fr}
+.player-card{
+  display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:0;
+  padding:0;overflow:hidden;border:2px solid #627ab1;border-radius:18px;
+  background:linear-gradient(140deg,#263c6c,#132244 85%);box-shadow:0 5px #080f25,0 9px 14px #0003
+}
+.card-main{
+  padding:0 var(--card-pad);position:relative;flex:auto;min-height:clamp(74px,12dvh,140px);
+  isolation:isolate;gap:6%;border-bottom:1px solid #91acff45;
+  background:linear-gradient(110deg,var(--dark) 0%,var(--mid) 38%,#192a54 38.4%,#233862 80%)
+}
+.card-main:before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:repeating-linear-gradient(110deg,transparent 0 13px,#ffffff09 13px 24px);
+}
+.card-face{width:35%;align-self:stretch;position:relative}
+.card-face .art{
+  position:absolute;inset:1% 0 5%;height:94%;filter:drop-shadow(0 4px #090f264d);
+  transform:rotate(-6deg)
+}
+.card-bio{display:flex;flex-direction:column;gap:.22em}
+.card-bio strong{font-size:clamp(1.4em,2.1vw,1.85em);line-height:1.06;font-style:italic;font-weight:950;text-transform:uppercase;letter-spacing:-.04em}
+.card-bio small{color:#d0dffa}
+.card-status{
+  position:absolute;top:.55em;right:.55em;background:var(--team);color:#0c1228;
+  font-size:.94em;line-height:1.65;min-width:1.65em;text-align:center;font-weight:1000;border-radius:50%
+}
+.ratings{justify-content:space-around;padding:.48em 0;background:#0e1934;font-size:.85em;color:#c4d3f1}
+.ratings span{display:flex;align-items:center;gap:.32em}
+.ratings b{font-size:1.27em;color:#fff}
+.card-trait{font-weight:600;padding:.59em var(--card-pad);min-height:3.95em;color:#f0f5ff;font-size:.95em}
+.card-trait b{color:var(--light);margin-right:.24em}
+.player-card[aria-pressed=false]{border-color:#ffa64b;border-style:dashed;background:#16203a}
+.player-card[aria-pressed=false] .card-main{background:linear-gradient(110deg,#3a4664 38%,#15213c 38.4%)}
+.player-card[aria-pressed=false] .card-status{
+  color:#1c1624;background:#ffb659;border-radius:5px;padding:.1em .55em;
+  text-transform:uppercase;transform:rotate(-5deg);font-size:.77em;top:auto;left:.6em;bottom:.35em;right:auto
+}
+.player-card[aria-pressed=false] .card-trait b{color:#ffbf7c}
+.team-strip,.pass-over{
+  border:2px solid #5067a0;border-radius:16px;background:linear-gradient(115deg,#263967,#0e1937);
+  box-shadow:0 5px #060c21;padding:.85em var(--card-pad);gap:1em
+}
+.team-summary{display:grid;gap:3px}
+.team-summary strong{color:var(--team)}
+#five{gap:.5em}
+#five .portrait{width:clamp(37px,5.6dvh,58px);height:auto;aspect-ratio:1}
+.team-strip .primary{margin-left:auto;min-width:30%;font-size:1.24em}
+.pass-over{align-self:center;text-align:center;display:grid;width:min(440px,100%);padding:2em}
+.pass-over .kicker{color:#d9baff}
+.pair{justify-content:center;gap:1em;font-size:1.8em}
+.pair span{display:block;width:2.6em;color:var(--team)}
+@media(orientation:portrait) and (min-width:641px){
+  #lineup{min-height:min(1190px,calc(100dvh - var(--head) - var(--credit) - var(--insets)))}
+  #squad{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card-main{min-height:74px}
+  .lineup-intro .kicker{display:none}
+  .coach-name{width:27%}
+  .lineup-intro div:nth-child(2){text-align:left}
+  .card-trait{font-size:.9em;padding-block:.45em;min-height:3.55em}
+  .team-strip{gap:.65em}
+  #five{gap:.25em}
+  #five .portrait{width:5.7vw}
+  .team-strip .primary{font-size:1.1em}
+}
+@media(max-height:720px){
+  .selecting .app{--sheet-gap:10px}
+  .card-main{min-height:70px}
+  .card-trait{padding-block:.42em;min-height:3.5em}
+  .team-strip{padding-block:.6em}
+  .lineup-intro h2{font-size:1.9em}
+  .ratings{padding-block:.32em}
+}
+@media(max-width:950px) and (orientation:landscape){
+  .selecting .app{width:calc(100% - 24px);--sheet-gap:10px}
+  .ratings{font-size:.76em}
+  .card-bio strong{font-size:1.25em}
+  .card-status{top:.2em;right:.2em}
+  .card-trait{min-height:4.8em}
+}
+@media(max-width:640px){
+  .selecting .app{--sheet-gap:10px}
+  #quick{padding:.4em .6em}
+  #quick small,.lineup-intro .kicker,#five{display:none}
+  .lineup-intro{flex-direction:column}
+  .coach-name{width:75%}
+  #squad{grid-template-columns:1fr}
+  .team-strip{position:sticky;bottom:4px;z-index:2;gap:.55em}
+  .team-strip .primary{font-size:1em}
+}
+@media(prefers-reduced-motion:no-preference){
+  .player-card[aria-pressed=true] .card-face .art{animation:called .3s ease-out}
+  .pass-over,main:not([hidden]){animation:entrance .3s ease-out}
+}
+@keyframes called{from{transform:scale(.77) rotate(-18deg)}60%{transform:scale(1.08) rotate(2deg)}}
+@keyframes entrance{from{opacity:.6;transform:translateY(8px)}}
+
+/* Matchday tickets */
+#modes{width:auto;padding:0 .8em}
+.matchday{width:min(100%,1060px);align-self:center}
+.matchday h2{text-align:center;font-size:clamp(2rem,5.6dvh,4rem);text-shadow:0 5px #253665,0 6px 8px #000;margin-bottom:.66em}
+.fixtures{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(18px,3vw,38px)}
+.fixture{display:block;border:3px solid var(--team);overflow:hidden;border-radius:24px;padding:0;box-shadow:0 7px var(--dark),0 12px 22px #0009}
+.poster{display:grid;position:relative;place-items:center;height:clamp(215px,39dvh,368px);isolation:isolate;overflow:hidden;
+ background:repeating-linear-gradient(116deg,#fff1 0 18px,transparent 18px 53px),radial-gradient(ellipse at 50% 100%,var(--team),var(--mid) 55%,var(--dark))}
+.poster:before{content:"";position:absolute;inset:15% -7% -42%;border:3px solid #fff3;border-radius:50%;box-shadow:0 0 0 30px #fff1,0 0 0 58px #fff1}
+.poster .kicker,.poster b{position:absolute;z-index:2;transform:skew(-10deg);background:#101c3c;color:var(--light);font-weight:950;left:4%;top:6%;padding:.5em .85em;border-radius:5px}
+.poster b{top:auto;left:auto;bottom:6%;right:5%;background:var(--gold);color:var(--ink);text-transform:uppercase;box-shadow:0 4px var(--ink)}
+.partners,.boss{position:absolute;inset:4% 0 -4%;filter:drop-shadow(0 7px 0 #0a123a42)}
+.partners .art{position:absolute;bottom:0;left:2%;width:56%;height:84%;transform:rotate(-10deg)}
+.partners .art:nth-child(2){left:43%;height:97%;transform:rotate(9deg)}
+.partners .art:last-child{left:35%;width:31%;height:36%;transform:rotate(14deg)}
+.boss{transform:rotate(5deg)}
+.ticket{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.3em;text-align:left;padding:1.45em;color:var(--pale);background:linear-gradient(120deg,#253961,#101e40)}
+.ticket strong{text-transform:uppercase;color:white;letter-spacing:-.045em;font-size:clamp(1.35rem,2.6vw,2.2rem);font-weight:1000;font-style:italic;line-height:1.1}
+.ticket .icon{grid-area:1/2/3/3;padding:.45em;width:2.6em;height:2.6em;color:var(--ink);border-radius:50%;background:var(--team)}
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-left:auto}
+.levels strong{grid-column:span 2;text-align:center;color:white}
+.solo-strip .primary{margin-left:0;min-width:24%}
+.solo-strip #five{gap:.3em}
+@media(min-width:960px){
+  .levels{grid-template-columns:auto 1fr 1fr;align-items:center}
+  .levels strong{grid-column:auto;margin-right:.4em}
+}
+@media(max-width:959px) and (min-width:641px){
+  .solo-strip #five .portrait{width:clamp(30px,4.4vw,42px)}
+  .solo-strip{gap:.55em;padding-inline:.68em}
+  .solo-strip .primary{min-width:0}
+}
+@media(max-width:720px){
+  .solo-strip #five{display:none}
+}
+@media(max-width:640px){
+  .solo-strip{display:grid;grid-template-columns:1fr auto}
+  .solo-strip .primary{grid-column:span 2}
+}
+.levels button{min-height:44px;text-transform:capitalize;min-width:4.6em}
+.levels [aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:#ffe}
+@media(orientation:portrait),(max-width:760px){
+  .fixtures{grid-template-columns:1fr}
+  .matchday{width:min(100%,580px)}
+  .poster{height:clamp(150px,24dvh,340px)}
+  .ticket{padding:1em 1.4em}
+  .ticket strong{font-size:1.65em}
+  .solo .coach-name{display:none}
+  .solo h2{font-size:1.8em}
+}
+@media(max-width:640px){
+  #modes{padding:.35em}
+  .ticket{font-size:.86rem}
+  .poster b{font-size:.8em}
+  .matchday h2{font-size:1.65em}
+  .selecting:has(#modes:not([hidden])) h1{width:min(28vw,154px)}
+}
