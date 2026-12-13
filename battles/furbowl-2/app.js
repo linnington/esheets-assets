@@ -747,6 +747,47 @@
   };
   $('help').onclick = () => openGuide({ modal, dialog, die, sample, pct });
   $('close').onclick = () => modal.close();
+  // Fullscreen the document so the pitch, guide and dialogs stay together.
+  function setupFullscreen() {
+    const root = document.documentElement;
+    const button = $('fullscreen'), notice = $('screen-notice');
+    const enter = root.requestFullscreen || root.webkitRequestFullscreen;
+    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+    const enabled = document.fullscreenEnabled ?? document.webkitFullscreenEnabled;
+    if (!button || !enter || !exit || enabled === false) return;
+
+    const active = () => document.fullscreenElement || document.webkitFullscreenElement;
+    let timer;
+    function sync() {
+      clearTimeout(timer);
+      notice.textContent = '';
+      const full = !!active();
+      button.title = full ? 'Exit full screen' : 'Full screen';
+      button.setAttribute('aria-label', button.title);
+      button.querySelector('path').setAttribute('d', full
+        ? 'M3 8h5V3M16 3v5h5M21 16h-5v5M8 21v-5H3'
+        : 'M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6');
+    }
+    function unavailable() {
+      clearTimeout(timer);
+      notice.textContent = active() ? 'Use your browser controls to exit full screen.' :
+        'Full screen is unavailable in this window.';
+      timer = setTimeout(() => { notice.textContent = ''; }, 3000);
+    }
+    button.onclick = async () => {
+      try {
+        if (active()) await exit.call(document);
+        else await enter.call(root);
+      } catch { unavailable(); }
+    };
+    for (const event of ['fullscreenchange','webkitfullscreenchange']) document.addEventListener(event,sync);
+    for (const event of ['fullscreenerror','webkitfullscreenerror']) document.addEventListener(event,unavailable);
+    window.addEventListener('pageshow',sync);
+    sync();
+    button.hidden = false;
+  }
+  setupFullscreen();
+
   function soundButton() {
     $('mute').innerHTML = art(sound.muted?'mute':'sound');
     $('mute').setAttribute('aria-pressed',String(sound.muted));

@@ -71,6 +71,19 @@ h1{width:clamp(175px,19vw,290px);filter:drop-shadow(0 4px #37467a) drop-shadow(0
 h1 svg{width:100%}
 nav{gap:8px}
 nav button,#close{width:44px;min-height:44px;padding:0;background:#152549e6;border-color:#4b608b}
+@media(min-width:710px) and (max-width:899px){
+  .selecting #quick small{display:none}
+}
+@media(min-width:710px){
+  .selecting #fullscreen{width:auto;padding:0 .75em;white-space:nowrap}
+  .selecting #fullscreen:after{content:attr(aria-label)}
+}
+#screen-notice:not(:empty){
+  position:fixed;z-index:20;top:calc(env(safe-area-inset-top,0px) + var(--head) + 6px);
+  left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;
+  padding:.65em 1em;border:1px solid #5973a6;border-radius:12px;
+  background:#111d3a;box-shadow:0 4px 16px #0008;text-align:center;pointer-events:none
+}
 .scoreboard{background:linear-gradient(#23345a,#0d1730);border:2px solid #566b95;box-shadow:0 4px 0 #060d20;border-radius:14px;overflow:hidden}
 #turn{font-size:clamp(18px,1.85vw,30px);gap:.4em;padding:0 1.25em 0 .7em;background:linear-gradient(115deg,var(--mid),var(--dark));height:clamp(48px,6vh,64px);clip-path:polygon(0 0,100% 0,91% 100%,0 100%);text-shadow:0 2px #07133266}
 #turn .art{width:1.24em;height:1.24em;transform:rotate(-16deg)}

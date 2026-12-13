@@ -45,12 +45,16 @@
       <nav aria-label="Match options">
         <button id="modes" hidden>Modes</button>
         <button id="quick" hidden>Quick match <small>Original teams</small></button>
+        <button id="fullscreen" type="button" hidden aria-label="Full screen">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path/></svg>
+        </button>
         <button id="help" aria-label="How to play" title="How to play"></button>
         <button id="history" aria-label="Match log" title="Match log"></button>
         <button id="mute" aria-pressed="false"></button>
         <button id="new-game" aria-label="New match" title="New match"></button>
       </nav>
     </header>
+    <div id="screen-notice" role="status"></div>
     <section id="lineup" aria-label="Team selection"></section>
     <main hidden>
       <section class="arena" aria-label="Furbowl pitch">
@@ -100,6 +104,6 @@
   </dialog>
   <script src="rules.js"></script><script src="sound.js?v=804e5ddfd771"></script><script src="art.js"></script>
   <script src="stadium.js"></script><script src="booth.js"></script><script src="lineup.js"></script>
-  <script src="coach.js"></script><script src="dugout.js"></script><script src="rulebook.js"></script><script src="guide.js"></script><script src="app.js?v=609d1d680152"></script>
+  <script src="coach.js"></script><script src="dugout.js"></script><script src="rulebook.js"></script><script src="guide.js"></script><script src="app.js?v=0dba42cffdfa"></script>
 </body>
 </html>
